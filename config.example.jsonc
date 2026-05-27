@@ -48,11 +48,15 @@
       "transformer": { "use": ["gemini"] }
     },
     {
-      // xAI — Grok models with large context window
+      // xAI — Grok models with large context window.
+      // `headers` is appended to every outgoing request to this provider.
       "name": "xai",
       "api_base_url": "https://api.x.ai/v1/chat/completions",
       "api_key": "$XAI_API_KEY",
-      "models": ["grok-4-1-fast-reasoning"]
+      "models": ["grok-4-1-fast-reasoning"],
+      "headers": {
+        "X-Title": "claude-code-router"
+      }
     },
     {
       // Anthropic — direct API, preserves native request/response format

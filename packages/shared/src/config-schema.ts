@@ -39,6 +39,12 @@ const ProviderSchema = Type.Object(
       minItems: 1,
       description: "Model names available at this provider",
     })),
+    headers: Type.Optional(
+      Type.Record(Type.String(), Type.String(), {
+        description:
+          "Extra HTTP headers appended to every request sent to this provider. Overrides the default Authorization header when keys collide.",
+      })
+    ),
     transformer: Type.Optional(TransformerConfig),
     tokenizer: Type.Optional(
       Type.Object(
