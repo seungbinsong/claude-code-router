@@ -334,8 +334,11 @@ async function sendRequestToProvider(
 
   // Send HTTP request
   // Prepare headers
+  // Precedence (later wins): default Authorization < provider.headers (user
+  // config) < config.headers (runtime, e.g. auth transformer output).
   const requestHeaders: Record<string, string> = {
     Authorization: `Bearer ${provider.apiKey}`,
+    ...(provider.headers || {}),
     ...(config?.headers || {}),
   };
 
